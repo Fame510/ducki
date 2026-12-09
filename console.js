@@ -229,7 +229,7 @@
       parameters: { type: 'object', properties: { query: { type: 'string', description: 'search query' }, limit: { type: 'number', description: 'number of results (default 5, max 10)' } }, required: ['query'] },
       run: function (a) {
         if (!state.fc.key) throw new Error('Firecrawl is not connected. Ask the user to paste a Firecrawl key in the sidebar.')
-        return fetch('https://api.firecrawl.dev/v1/search', {
+        return fetch('https://api.firecrawl.dev/v2/search', {
           method: 'POST', headers: { Authorization: 'Bearer ' + state.fc.key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ query: a.query, limit: Math.min(a.limit || 5, 10) })
         }).then(checkJson).then(function (d) {
@@ -246,7 +246,7 @@
       }, required: ['url', 'actions'] },
       run: function (a) {
         if (!state.fc.key) throw new Error('Firecrawl is not connected. Ask the user to paste a Firecrawl key in the sidebar.')
-        return fetch('https://api.firecrawl.dev/v1/scrape', {
+        return fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST', headers: { Authorization: 'Bearer ' + state.fc.key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: a.url, actions: a.actions || [], formats: ['markdown'], onlyMainContent: true })
         }).then(checkJson).then(function (d) {
@@ -267,7 +267,7 @@
         var jsonOptions = {}
         if (a.schema) jsonOptions.schema = a.schema
         if (a.prompt) jsonOptions.prompt = a.prompt
-        return fetch('https://api.firecrawl.dev/v1/scrape', {
+        return fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST', headers: { Authorization: 'Bearer ' + state.fc.key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: a.url, formats: ['json'], jsonOptions: jsonOptions })
         }).then(checkJson).then(function (d) {
@@ -281,7 +281,7 @@
       parameters: { type: 'object', properties: { url: { type: 'string', description: 'full URL to read' }, onlyMainContent: { type: 'boolean', description: 'strip nav/ads (default true)' } }, required: ['url'] },
       run: function (a) {
         if (!state.fc.key) throw new Error('Firecrawl is not connected. Ask the user to paste a Firecrawl key.')
-        return fetch('https://api.firecrawl.dev/v1/scrape', {
+        return fetch('https://api.firecrawl.dev/v2/scrape', {
           method: 'POST',
           headers: { Authorization: 'Bearer ' + state.fc.key, 'Content-Type': 'application/json' },
           body: JSON.stringify({ url: a.url, formats: ['markdown'], onlyMainContent: a.onlyMainContent !== false })
